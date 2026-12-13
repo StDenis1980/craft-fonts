@@ -138,7 +138,7 @@ the Latin presentation catalog: Inter, the metric-compatible Office substitutes 
 Calibri, Caladea for Cambria, Liberation Sans / Serif / Mono for Arial / Times New Roman /
 Courier New), Source Sans 3, Source Serif 4, Montserrat, Lato, Open Sans, Roboto, Merriweather,
 Playfair Display, Poppins, Nunito Sans, Noto Sans Condensed SemiBold and Figtree. The central catalog is
-**18 families, 57 faces, about 20.2 MiB** (21,134,648 bytes of font files). The fonts are listed in `README.md` and
+**38 families, 94 faces, about 33.3 MiB** (34,883,608 bytes of font files). The fonts are listed in `README.md` and
 `ATTRIBUTION.md`.
 
 The recipe above reads only `fonts/manifest.txt`, so **apps that don't opt in are unchanged**. An
