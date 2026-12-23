@@ -2139,3 +2139,32 @@ fn all_latin_licences_match_the_reviewed_upstream_catalog() {
         assert_eq!(hex, hash, "{path}: complete upstream licence changed");
     }
 }
+
+/// The opt-in music manifest: Bravura for Tinta Partitura. Separate from the default manifest so
+/// no other app embeds it.
+const MUSIC_MANIFEST: &str = "fonts/music-manifest.txt";
+
+#[test]
+fn music_font_is_opt_in_and_matches_its_hash_and_licence() {
+    let entries = optional_entries(MUSIC_MANIFEST);
+    assert_eq!(entries.len(), 1, "{MUSIC_MANIFEST} holds only Bravura");
+    let e = &entries[0];
+    assert_eq!(e.family, "Bravura");
+    assert_eq!(e.licence, "OFL-1.1");
+    let root = craft_fonts_tests::repo_root();
+    let data = std::fs::read(root.join(&e.file)).unwrap_or_else(|x| panic!("{}: {x}", e.file));
+    assert_eq!(
+        hex_digest(&Sha256::digest(&data)),
+        e.sha256,
+        "{}: SHA-256",
+        e.file
+    );
+    assert!(FontRef::new(&data).is_ok(), "{}: parses as a font", e.file);
+    let licence = std::fs::read_to_string(root.join(&e.licence_file)).unwrap_or_default();
+    assert!(licence.contains("Reserved Font Name \"Bravura\""));
+    let default = std::fs::read_to_string(root.join("fonts/manifest.txt")).unwrap_or_default();
+    assert!(
+        !default.contains("Bravura"),
+        "Bravura stays out of the default manifest"
+    );
+}
