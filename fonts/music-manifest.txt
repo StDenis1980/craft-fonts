@@ -1,0 +1,6 @@
+# Font manifest for music notation, opt-in. Same eight-field format as fonts/manifest.txt:
+#   family | style | file (relative to the repo root) | scripts (ISO 15924, comma-separated) | licence | licence file | sha256 | source
+# Apps read this file separately from fonts/manifest.txt. It is not part of craft-fonts' default
+# FONTS table or embed payload: only a music notation app needs the SMuFL glyphs.
+# Pinned: steinbergmedia/bravura, redist/otf/Bravura.otf, fetched 2026-12-22.
+Bravura | Regular | fonts/bravura/Bravura.otf | Zsym | OFL-1.1 | fonts/bravura/OFL.txt | cdf0f893ee1fdb64b7f6713d71ee0dcfc349c0ac01429a8e451b01a9e79f5f3b | https://github.com/steinbergmedia/bravura/tree/master/redist/otf
